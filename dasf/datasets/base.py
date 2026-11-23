@@ -15,18 +15,29 @@ import pandas as pd
 import xarray as xr
 import zarr
 
-try:
-    import GPUtil
-    if len(GPUtil.getGPUs()) == 0:  # check if GPU are available in current env
-        raise ImportError("There is no GPU available here")
-    import cudf
-    import cupy as cp
 
-    # This is just to enable Xarray Cupy capabilities
-    import cupy_xarray as cx  # noqa
-    import dask_cudf as dcudf
-except ImportError:  # pragma: no cover
-    pass
+_HAS_GPU = False
+
+try:
+    import cupy as cp
+    _HAS_GPU = cp.cuda.runtime.getDeviceCount() > 0
+except Exception:  # pragma: no cover
+    _HAS_GPU = False
+
+if _HAS_GPU:
+    try:
+        import cupy_xarray as cx  # noqa: F401
+    except ImportError:  # pragma: no cover
+        pass
+
+    try:
+        import cudf
+    except ImportError:  # pragma: no cover
+        pass
+    try:
+        import dask_cudf as dcudf
+    except ImportError:  # pragma: no cover
+        pass
 
 try:
     import numcodecs  # noqa
