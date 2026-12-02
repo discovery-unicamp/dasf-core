@@ -15,7 +15,6 @@ import pandas as pd
 import xarray as xr
 import zarr
 
-
 _HAS_GPU = False
 
 try:
