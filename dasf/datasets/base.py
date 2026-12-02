@@ -4,6 +4,7 @@
 import json
 import os
 from numbers import Number
+from pathlib import Path
 
 import dask
 import dask.array as da
@@ -14,6 +15,17 @@ import numpy.lib.format
 import pandas as pd
 import xarray as xr
 import zarr
+
+from dasf.transforms.base import TargeteredTransform
+from dasf.utils.decorators import task_handler
+from dasf.utils.funcs import (
+    human_readable_size,
+    is_gds_supported,
+    is_kvikio_compat_mode,
+    is_kvikio_supported,
+    is_nvcomp_codec_supported,
+)
+from dasf.utils.types import is_array, is_dask_array
 
 _HAS_GPU = False
 
@@ -43,19 +55,6 @@ try:
     from kvikio.nvcomp_codec import NvCompBatchCodec
 except ImportError:  # pragma: no cover
     pass
-
-from pathlib import Path
-
-from dasf.transforms.base import TargeteredTransform
-from dasf.utils.decorators import task_handler
-from dasf.utils.funcs import (
-    human_readable_size,
-    is_gds_supported,
-    is_kvikio_compat_mode,
-    is_kvikio_supported,
-    is_nvcomp_codec_supported,
-)
-from dasf.utils.types import is_array, is_dask_array
 
 
 class Dataset(TargeteredTransform):
@@ -392,7 +391,8 @@ class DatasetArray(Dataset):
                             self.__dict__[attr] = attr_value
                 except (AttributeError, ValueError):
                     # Skip attributes that raise errors in newer NumPy versions
-                    # (e.g., itemset removed in NumPy 2.0, .T raises ValueError on 1D arrays)
+                    # (e.g., itemset removed in NumPy 2.0, .T raises ValueError
+                    # on 1D arrays)
                     pass
 
     def __npy_header(self):
@@ -638,7 +638,8 @@ class DatasetZarr(Dataset):
             return da.from_zarr(array, chunks=array.chunks).map_blocks(xp.asarray)
 
         if self._chunks is not None and self._chunks != ():
-            return da.from_zarr(self._root_file, chunks=self._chunks).map_blocks(xp.asarray)
+            return da.from_zarr(self._root_file,
+                                chunks=self._chunks).map_blocks(xp.asarray)
         else:
             return da.from_zarr(self._root_file).map_blocks(xp.asarray)
 
