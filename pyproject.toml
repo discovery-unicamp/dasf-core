@@ -43,7 +43,7 @@ dependencies = [
     "memray==1.21.0",
     "networkx==3.7",
     "numpy==2.3.5",
-    "ormsgpack==1.13.0",
+    "ormsgpack==1.13.1",
     "packaging==26.4",
     "pandas==2.3.3",
     "portalocker==4.4.2",
