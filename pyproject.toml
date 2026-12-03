@@ -51,7 +51,7 @@ dependencies = [
     "tornado==6.6.1",
     "xgboost==3.4.1",
     "scikit-learn==1.9.1",
-    "imageio==2.38.1",
+    "imageio==2.38.2",
     "zarr==3.4.2",
     "Pygments==2.17.2",
 ]
