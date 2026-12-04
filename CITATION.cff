@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "DASF: An Accelerated and Scalable Framework for Machine Learning"
+authors:
+  - family-names: Faracco
+    given-names: Julio C.
+  - family-names: Napoli
+    given-names: Otávio O.
+  - family-names: Seródio
+    given-names: João
+  - family-names: Astudillo
+    given-names: Carlos A.
+  - family-names: Villas
+    given-names: Leandro
+  - family-names: Borin
+    given-names: Edson
+  - family-names: Souza
+    given-names: Alan A.
+  - family-names: Miranda
+    given-names: Daniel C.
+  - family-names: Navarro
+    given-names: João Paulo
+repository-code: "https://github.com/discovery-unicamp/dasf-core"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "DASF: a high-performance and scalable framework for large seismic datasets"
+  authors:
+    - family-names: Faracco
+      given-names: Julio C.
+    - family-names: Napoli
+      given-names: Otávio O.
+    - family-names: Seródio
+      given-names: João
+    - family-names: Astudillo
+      given-names: Carlos A.
+    - family-names: Villas
+      given-names: Leandro
+    - family-names: Borin
+      given-names: Edson
+    - family-names: Souza
+      given-names: Alan A.
+    - family-names: Miranda
+      given-names: Daniel C.
+    - family-names: Navarro
+      given-names: João Paulo
+  year: 2024
+  month: 8
+  conference:
+    name: "International Meeting for Applied Geoscience and Energy"
+    city: Houston
+    region: TX
+    country: US
+  institution:
+    name: "AAPG/SEG"
